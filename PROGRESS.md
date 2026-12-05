@@ -1,17 +1,20 @@
 # MindTrace AI — Build Progress
 
+## Deliverables
+- **GitHub Repository (Public):** https://github.com/Akashvishwa29/mindtrace-ai
+- **Live Vercel URL (No Login):** https://mindtrace-ai-gray.vercel.app
+- **Local Dev URL:** http://localhost:3001
+
 ## Checklist
 - [x] Read official 13-page problem statement completely
-- [x] Scaffold Next.js + TypeScript + Tailwind + Framer Motion + Zod + Vitest in `/Users/av/Desktop/Hack2`
+- [x] Scaffold Next.js + TypeScript + Tailwind + Framer Motion + Zod + Vitest
 - [x] Implement Concept Card & server-only reference answer
 - [x] Implement application-enforced tutoring state machine & security guards
 - [x] Integrate Gemini free-tier structured JSON tutoring & misconception engine
-- [x] Build Thinking Canvas, Reasoning DNA, and Reasoning Replay UI
+- [x] Build Thinking Canvas, Reasoning DNA, and animated Reasoning Replay UI
 - [x] Write & pass Vitest suite (12/12 tests passing)
 - [x] Production build (`npm run build`) & ESLint (`npm run lint`) passing
 - [x] Documentation (`README.md`, `DESCRIPTION.md`, `DEMO_SCRIPT.md`)
-- [x] GitHub-ready initial commit on `main` (`5da100d`)
-- [x] Running MindTrace AI on `http://localhost:3001` (port 3000 left untouched for ShopLedger)
-- [ ] Live Gemini API verification (waiting for `GEMINI_API_KEY` in `/Users/av/Desktop/Hack2/.env.local`)
-- [ ] Browser E2E verification on `http://localhost:3001`
-- [ ] GitHub public repository push & Vercel live deployment (waiting for GitHub repo URL & `GEMINI_API_KEY`)
+- [x] Public GitHub repository created & pushed (`main`)
+- [x] Live Vercel production deployment (`readyState: READY`, no login)
+- [ ] Live Gemini API key configuration (add `GEMINI_API_KEY` to `.env.local` locally and Vercel Project Environment Variables for live Gemini responses; currently runs in clearly labelled rule-based fallback when key is unset)
