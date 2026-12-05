@@ -118,24 +118,24 @@ export function MindTraceWorkspace({
   const latestTurn = history[history.length - 1] ?? null;
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-[#141821]">
-      {/* Top Workspace Bar */}
-      <header className="sticky top-0 z-20 border-b border-[#E5E2DA] bg-[#FAF9F6]/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-[#F4F1E8] text-[#263C30]">
+      {/* Top Editorial Bar */}
+      <header className="sticky top-0 z-20 border-b border-[#DAD4C5] bg-[#FFFDF7]/95 backdrop-blur-xs">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F141F] text-white">
-              <Sparkles className="h-4 w-4 text-violet-300" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#285C45] bg-[#285C45] text-[#FFFDF7]">
+              <Sparkles className="h-4 w-4 text-[#EAC36E]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-editorial text-xl leading-none tracking-tight text-[#141821]">
+                <h1 className="font-editorial text-2xl leading-none tracking-tight text-[#263C30]">
                   MindTrace AI
                 </h1>
-                <span className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-violet-800 uppercase">
+                <span className="rounded border border-[#D8B45E] bg-[#EAC36E]/30 px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#263C30] uppercase">
                   Teach, Don&apos;t Tell
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-[#525866]">
+              <p className="mt-0.5 text-xs text-[#55695E]">
                 Socratic Binary Search Companion
               </p>
             </div>
@@ -145,29 +145,29 @@ export function MindTraceWorkspace({
           <div className="flex flex-wrap items-center gap-2">
             <div
               aria-label="Session counters"
-              className="flex items-center gap-1.5 rounded-xl border border-[#E5E2DA] bg-white px-3 py-1.5 text-xs"
+              className="flex items-center gap-2 rounded-lg border border-[#DAD4C5] bg-[#F4F1E8] px-3 py-1.5 text-xs"
             >
-              <span className="font-mono-code font-semibold text-[#141821]">
+              <span className="font-mono-code font-semibold text-[#263C30]">
                 Turns {session.turnsUsed}/{session.maxTurns}
               </span>
-              <span className="text-[#D6D1C7]">|</span>
-              <span className="font-mono-code font-medium text-violet-800">
+              <span className="text-[#C7C0AE]">|</span>
+              <span className="font-mono-code font-semibold text-[#285C45]">
                 Hints {session.hintsUsed}/{session.maxHintsAllowed}
               </span>
-              <span className="text-[#D6D1C7]">|</span>
-              <span className="font-mono-code font-medium text-[#525866]">
+              <span className="text-[#C7C0AE]">|</span>
+              <span className="font-mono-code font-medium text-[#55695E]">
                 Clarify {session.clarificationsUsed}/{session.maxClarifications}
               </span>
             </div>
 
             {/* Language Selector */}
-            <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E2DA] bg-white px-2.5 py-1.5 text-xs text-[#525866]">
-              <Languages className="h-3.5 w-3.5 text-violet-700" />
+            <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#DAD4C5] bg-[#FFFDF7] px-2.5 py-1.5 text-xs text-[#55695E]">
+              <Languages className="h-3.5 w-3.5 text-[#285C45]" />
               <select
                 aria-label="Tutor language"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-                className="bg-transparent font-medium text-[#141821] focus:outline-none"
+                className="bg-transparent font-medium text-[#263C30] focus:outline-none"
               >
                 <option value="en">English</option>
                 <option value="hi">हिन्दी</option>
@@ -178,9 +178,13 @@ export function MindTraceWorkspace({
             <button
               type="button"
               onClick={() => setShowConceptCard((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E2DA] bg-white px-3 py-1.5 text-xs font-medium text-[#141821] hover:bg-[#F4F2EC]"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                showConceptCard
+                  ? "border-[#285C45] bg-[#E2EADC] text-[#263C30]"
+                  : "border-[#DAD4C5] bg-[#FFFDF7] text-[#263C30] hover:bg-[#F4F1E8]"
+              }`}
             >
-              <BookOpen className="h-3.5 w-3.5 text-violet-700" />
+              <BookOpen className="h-3.5 w-3.5 text-[#285C45]" />
               Concept Card
             </button>
 
@@ -188,7 +192,7 @@ export function MindTraceWorkspace({
               type="button"
               onClick={() => callTutorApi("reset")}
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F141F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E2638] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#285C45] px-3 py-1.5 text-xs font-semibold text-[#FFFDF7] transition-colors hover:bg-[#1F4936] disabled:opacity-50"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Start New Run
@@ -204,22 +208,23 @@ export function MindTraceWorkspace({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-b border-[#E5E2DA] bg-white"
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-b border-[#DAD4C5] bg-[#FFFDF7]"
           >
-            <div className="mx-auto grid max-w-7xl gap-6 px-4 py-5 sm:px-6 md:grid-cols-3">
+            <div className="mx-auto grid max-w-6xl gap-6 px-4 py-5 sm:px-6 md:grid-cols-3">
               <div>
-                <h2 className="text-xs font-semibold tracking-wider text-violet-700 uppercase">
+                <h2 className="text-[11px] font-semibold tracking-[0.08em] text-[#285C45] uppercase">
                   Learning Objective
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#374151]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#263C30]">
                   {PUBLIC_CONCEPT_CARD.learningObjective}
                 </p>
               </div>
               <div>
-                <h2 className="text-xs font-semibold tracking-wider text-violet-700 uppercase">
+                <h2 className="text-[11px] font-semibold tracking-[0.08em] text-[#285C45] uppercase">
                   How Binary Search Works
                 </h2>
-                <ul className="mt-1.5 space-y-1 text-xs text-[#374151]">
+                <ul className="mt-1.5 space-y-1 text-xs text-[#263C30]">
                   {PUBLIC_CONCEPT_CARD.howItWorks.map((line, i) => (
                     <li key={i} className="font-mono-code text-[11px]">
                       {line}
@@ -228,10 +233,10 @@ export function MindTraceWorkspace({
                 </ul>
               </div>
               <div>
-                <h2 className="text-xs font-semibold tracking-wider text-violet-700 uppercase">
+                <h2 className="text-[11px] font-semibold tracking-[0.08em] text-[#285C45] uppercase">
                   Expected In Your Explanation
                 </h2>
-                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#374151]">
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#263C30]">
                   {PUBLIC_CONCEPT_CARD.practiceProblem.expectedPoints.map((pt, i) => (
                     <li key={i}>{pt}</li>
                   ))}
@@ -242,9 +247,9 @@ export function MindTraceWorkspace({
         )}
       </AnimatePresence>
 
-      {/* Main Two-Column Educational Workspace */}
-      <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
-        {/* Left Column: Thinking Canvas + Socratic Guidance + Reasoning Input */}
+      {/* Main Two-Column Editorial Workspace */}
+      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
+        {/* Left Column: Thinking Canvas + AI Mentor + Reasoning Input */}
         <div className="space-y-5 lg:col-span-7">
           <ThinkingCanvas
             predictions={canvasPredictions}
@@ -252,26 +257,26 @@ export function MindTraceWorkspace({
             disabled={session.completed || submitting}
           />
 
-          {/* Latest Socratic Tutor & Misconception Engine Feedback */}
+          {/* AI Mentor & Misconception Engine */}
           <section
             aria-label="Tutor Guidance and Misconception Engine"
-            className="rounded-2xl border border-[#E5E2DA] bg-white p-5 shadow-xs"
+            className="rounded-xl border border-[#DAD4C5] bg-[#FFFDF7] p-5 shadow-[0_1px_2px_rgba(38,60,48,0.05)] sm:p-6"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE6] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E1D3] pb-3.5">
               <div className="flex items-center gap-2">
-                <Cpu className="h-4 w-4 text-violet-700" />
-                <h2 className="text-sm font-semibold text-[#141821]">
-                  Socratic Tutor &amp; Misconception Engine
+                <Cpu className="h-4 w-4 text-[#285C45]" />
+                <h2 className="font-editorial text-xl leading-none text-[#263C30]">
+                  AI Mentor &amp; Misconception Engine
                 </h2>
               </div>
               {latestTurn && (
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                  className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
                     latestTurn.aiMode === "gemini"
-                      ? "bg-violet-50 text-violet-800 border border-violet-200"
+                      ? "border-[#B8CCA9] bg-[#E2EADC] text-[#263C30]"
                       : latestTurn.aiMode === "fallback"
-                      ? "bg-amber-50 text-amber-800 border border-amber-200"
-                      : "bg-slate-100 text-slate-700 border border-slate-200"
+                      ? "border-[#D8B45E] bg-[#EAC36E]/35 text-[#263C30]"
+                      : "border-[#DAD4C5] bg-[#F4F1E8] text-[#55695E]"
                   }`}
                 >
                   {latestTurn.aiMode === "gemini"
@@ -284,11 +289,11 @@ export function MindTraceWorkspace({
             </div>
 
             {!latestTurn ? (
-              <div className="mt-3 rounded-xl bg-[#FAF9F6] p-4 text-sm text-[#525866]">
+              <div className="mt-3.5 rounded-lg border border-[#E7E1D3] bg-[#F4F1E8] p-4 text-sm leading-relaxed text-[#263C30]">
                 Explain how Binary Search finds{" "}
-                <span className="font-mono-code font-semibold text-[#141821]">31</span>{" "}
+                <span className="font-mono-code font-semibold text-[#285C45]">31</span>{" "}
                 in{" "}
-                <span className="font-mono-code text-xs text-[#141821]">
+                <span className="font-mono-code text-xs font-medium text-[#263C30]">
                   [3, 8, 12, 17, 23, 31, 38, 42, 56]
                 </span>
                 . Include initial <span className="font-mono-code">low</span> &amp;{" "}
@@ -301,19 +306,20 @@ export function MindTraceWorkspace({
                 key={latestTurn.turnNumber}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-3 space-y-3"
+                transition={{ duration: 0.2 }}
+                className="mt-3.5 space-y-3"
               >
-                <div className="rounded-xl bg-[#0F141F] p-4 text-sm leading-relaxed text-slate-100">
+                <div className="rounded-lg border border-[#B8CCA9] bg-[#E2EADC]/55 p-4 text-sm leading-relaxed text-[#263C30]">
                   {latestTurn.tutorMessage}
                 </div>
 
                 {latestTurn.misconceptions.length > 0 && (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
-                      <AlertTriangle className="h-3.5 w-3.5" />
+                  <div className="rounded-lg border border-[#D8B45E] bg-[#EAC36E]/25 p-3">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#263C30]">
+                      <AlertTriangle className="h-3.5 w-3.5 text-[#8A5A00]" />
                       Detected Misconception / Gap
                     </div>
-                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-amber-950">
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-[#263C30]">
                       {latestTurn.misconceptions.map((m, i) => (
                         <li key={i}>{m}</li>
                       ))}
@@ -326,7 +332,7 @@ export function MindTraceWorkspace({
                     {latestTurn.evidence.map((ev, i) => (
                       <span
                         key={i}
-                        className="rounded-lg border border-[#E5E2DA] bg-[#FAF9F6] px-2.5 py-1 text-[11px] text-[#525866]"
+                        className="rounded border border-[#DAD4C5] bg-[#F4F1E8] px-2.5 py-1 text-[11px] text-[#55695E]"
                       >
                         {ev}
                       </span>
@@ -340,16 +346,16 @@ export function MindTraceWorkspace({
           {/* Reasoning Input & Controls (Always Visible) */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-[#E5E2DA] bg-white p-5 shadow-xs"
+            className="rounded-xl border border-[#DAD4C5] bg-[#FFFDF7] p-5 shadow-[0_1px_2px_rgba(38,60,48,0.05)] sm:p-6"
           >
             <div className="flex items-center justify-between">
               <label
                 htmlFor="reasoning-input"
-                className="text-xs font-semibold tracking-wider text-[#525866] uppercase"
+                className="text-[11px] font-semibold tracking-[0.08em] text-[#285C45] uppercase"
               >
                 Your Binary Search Reasoning
               </label>
-              <span className="font-mono-code text-xs text-[#6B7280]">
+              <span className="font-mono-code text-xs text-[#55695E]">
                 {session.completed
                   ? "Run completed"
                   : `Turn ${session.turnsUsed + 1} of ${session.maxTurns}`}
@@ -367,30 +373,30 @@ export function MindTraceWorkspace({
                   ? "Run complete. Click 'Start New Run' above to practice again."
                   : "Describe your Binary Search steps: initial boundaries, midpoints, boundary updates, final index, and elements inspected..."
               }
-              className="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] p-3 text-sm text-[#141821] placeholder:text-[#9CA3AF] focus:border-violet-600 focus:bg-white focus:outline-none disabled:opacity-60"
+              className="mt-2.5 w-full rounded-lg border border-[#DAD4C5] bg-[#F4F1E8]/60 p-3 text-sm text-[#263C30] placeholder:text-[#7E8F85] focus:border-[#285C45] focus:bg-[#FFFDF7] focus:outline-none disabled:opacity-60"
             />
 
             {errorMsg && (
-              <p role="alert" className="mt-2 text-xs font-medium text-rose-700">
+              <p role="alert" className="mt-2 text-xs font-medium text-[#8B2E2E]">
                 {errorMsg}
               </p>
             )}
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => callTutorApi("show_solution")}
                 disabled={session.completed || submitting}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E2DA] bg-white px-3.5 py-2 text-xs font-semibold text-[#141821] hover:bg-[#F4F2EC] disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DAD4C5] bg-[#FFFDF7] px-3.5 py-2 text-xs font-semibold text-[#263C30] transition-colors hover:bg-[#F4F1E8] disabled:opacity-45"
               >
-                <Eye className="h-3.5 w-3.5 text-violet-700" />
+                <Eye className="h-3.5 w-3.5 text-[#285C45]" />
                 Show Solution
               </button>
 
               <button
                 type="submit"
                 disabled={session.completed || submitting}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-violet-700 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-violet-800 disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#285C45] px-4 py-2 text-xs font-semibold text-[#FFFDF7] transition-colors hover:bg-[#1F4936] disabled:opacity-45"
               >
                 <Send className="h-3.5 w-3.5" />
                 {submitting ? "Evaluating..." : "Submit Reasoning"}

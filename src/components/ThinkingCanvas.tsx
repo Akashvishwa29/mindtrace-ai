@@ -40,7 +40,6 @@ export function ThinkingCanvas({
     updated[activeStepIdx] = target;
     onChange(updated);
 
-    // Auto-advance pointer selection for fast ergonomic tracing
     if (target[pointerMode] !== null) {
       if (pointerMode === "low") setPointerMode("mid");
       else if (pointerMode === "mid") setPointerMode("high");
@@ -72,17 +71,17 @@ export function ThinkingCanvas({
   return (
     <section
       aria-label="Practice Problem and Thinking Canvas"
-      className="rounded-2xl border border-[#E5E2DA] bg-white p-5 shadow-xs"
+      className="rounded-xl border border-[#DAD4C5] bg-[#FFFDF7] p-5 shadow-[0_1px_2px_rgba(38,60,48,0.05)] sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFECE6] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E7E1D3] pb-4">
         <div>
-          <span className="text-[11px] font-semibold tracking-wider text-violet-700 uppercase">
+          <span className="text-[11px] font-semibold tracking-[0.08em] text-[#285C45] uppercase">
             Practice Problem · Thinking Canvas
           </span>
-          <h2 className="mt-0.5 text-lg font-semibold text-[#141821]">
+          <h2 className="font-editorial mt-1 text-2xl leading-tight text-[#263C30]">
             Locate target{" "}
-            <span className="font-mono-code inline-flex items-center gap-1 rounded-md bg-violet-100 px-2 py-0.5 text-sm font-semibold text-violet-900">
-              <Target className="h-3.5 w-3.5" />
+            <span className="font-mono-code inline-flex items-center gap-1 rounded-md border border-[#D8B45E] bg-[#EAC36E]/35 px-2 py-0.5 text-sm font-semibold text-[#263C30]">
+              <Target className="h-3.5 w-3.5 text-[#285C45]" />
               {target}
             </span>{" "}
             using Binary Search
@@ -93,7 +92,7 @@ export function ThinkingCanvas({
           <div
             role="group"
             aria-label="Pointer selector"
-            className="inline-flex rounded-lg border border-[#E5E2DA] bg-[#F8F7F4] p-0.5 text-xs"
+            className="inline-flex rounded-lg border border-[#DAD4C5] bg-[#F4F1E8] p-0.5 text-xs"
           >
             {(["low", "mid", "high"] as const).map((mode) => (
               <button
@@ -103,8 +102,8 @@ export function ThinkingCanvas({
                 onClick={() => setPointerMode(mode)}
                 className={`rounded-md px-2.5 py-1 font-mono-code font-medium transition-colors ${
                   pointerMode === mode
-                    ? "bg-[#0F141F] text-white"
-                    : "text-[#525866] hover:text-[#141821]"
+                    ? "bg-[#285C45] text-[#FFFDF7]"
+                    : "text-[#55695E] hover:text-[#263C30]"
                 } disabled:opacity-50`}
               >
                 {mode}
@@ -116,7 +115,7 @@ export function ThinkingCanvas({
             onClick={clearCanvas}
             disabled={disabled}
             title="Reset canvas predictions"
-            className="inline-flex items-center gap-1 rounded-lg border border-[#E5E2DA] px-2.5 py-1.5 text-xs font-medium text-[#525866] hover:bg-[#F8F7F4] hover:text-[#141821] disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#DAD4C5] bg-[#FFFDF7] px-2.5 py-1.5 text-xs font-medium text-[#55695E] transition-colors hover:bg-[#F4F1E8] hover:text-[#263C30] disabled:opacity-50"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Clear
@@ -125,17 +124,17 @@ export function ThinkingCanvas({
       </div>
 
       {/* Step tabs for learner predictions */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {predictions.map((pred, idx) => (
             <button
               key={pred.step}
               type="button"
               onClick={() => setActiveStepIdx(idx)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                 idx === activeStepIdx
-                  ? "bg-violet-700 text-white"
-                  : "bg-[#F4F2EC] text-[#525866] hover:text-[#141821]"
+                  ? "bg-[#285C45] text-[#FFFDF7]"
+                  : "border border-[#E5DFD0] bg-[#F4F1E8] text-[#55695E] hover:text-[#263C30]"
               }`}
             >
               Iteration {pred.step}
@@ -145,14 +144,14 @@ export function ThinkingCanvas({
             <button
               type="button"
               onClick={addPredictionStep}
-              className="inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D6D1C7] px-2.5 py-1 text-xs font-medium text-[#525866] hover:border-violet-400 hover:text-violet-700"
+              className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#C7C0AE] px-2.5 py-1 text-xs font-medium text-[#55695E] transition-colors hover:border-[#285C45] hover:text-[#285C45]"
             >
               <Plus className="h-3 w-3" />
               Add Iteration
             </button>
           )}
         </div>
-        <p className="text-xs text-[#6B7280]">
+        <p className="text-xs text-[#55695E]">
           Optional: click cells to predict <span className="font-mono-code">low</span>,{" "}
           <span className="font-mono-code">mid</span>, <span className="font-mono-code">high</span>{" "}
           (no premature hints)
@@ -172,36 +171,38 @@ export function ThinkingCanvas({
               key={idx}
               type="button"
               whileTap={disabled ? undefined : { scale: 0.97 }}
+              whileHover={disabled ? undefined : { y: -1 }}
+              transition={{ duration: 0.14 }}
               onClick={() => assignPointer(idx)}
               disabled={disabled}
               aria-label={`Index ${idx}, value ${value}`}
-              className={`group relative flex flex-col items-center justify-between rounded-xl border p-2.5 text-center transition-all ${
+              className={`group relative flex flex-col items-center justify-between rounded-lg border p-2.5 text-center transition-colors ${
                 isMid
-                  ? "border-violet-600 bg-violet-50/80 ring-1 ring-violet-500/30"
+                  ? "border-[#285C45] bg-[#E2EADC] ring-1 ring-[#285C45]/25"
                   : hasPointer
-                  ? "border-[#0F141F] bg-[#F8F7F4]"
-                  : "border-[#E5E2DA] bg-white hover:border-violet-300 hover:bg-[#FAF9F6]"
+                  ? "border-[#263C30] bg-[#F4F1E8]"
+                  : "border-[#DAD4C5] bg-[#FFFDF7] hover:border-[#285C45]/60 hover:bg-[#F4F1E8]/60"
               } disabled:cursor-default`}
             >
-              <span className="font-mono-code text-[10px] font-medium text-[#6B7280]">
+              <span className="font-mono-code text-[10px] font-medium text-[#55695E]">
                 idx {idx}
               </span>
-              <span className="font-mono-code my-1.5 text-base font-semibold text-[#141821]">
+              <span className="font-mono-code my-1.5 text-base font-semibold text-[#263C30]">
                 {value}
               </span>
               <div className="flex min-h-[18px] flex-wrap justify-center gap-1">
                 {isLow && (
-                  <span className="font-mono-code rounded bg-[#0F141F] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="font-mono-code rounded bg-[#263C30] px-1.5 py-0.5 text-[10px] font-semibold text-[#FFFDF7]">
                     L
                   </span>
                 )}
                 {isMid && (
-                  <span className="font-mono-code rounded bg-violet-700 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="font-mono-code rounded bg-[#285C45] px-1.5 py-0.5 text-[10px] font-semibold text-[#FFFDF7]">
                     M
                   </span>
                 )}
                 {isHigh && (
-                  <span className="font-mono-code rounded bg-slate-700 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="font-mono-code rounded bg-[#EAC36E] px-1.5 py-0.5 text-[10px] font-semibold text-[#263C30]">
                     H
                   </span>
                 )}
@@ -212,14 +213,14 @@ export function ThinkingCanvas({
       </div>
 
       {/* Live Summary of Learner's Canvas Predictions */}
-      <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-[#F8F7F4] px-3 py-2 text-xs text-[#525866]">
-        <span className="font-medium text-[#141821]">
+      <div className="mt-3.5 flex flex-wrap items-center gap-3 rounded-lg border border-[#E7E1D3] bg-[#F4F1E8] px-3.5 py-2 text-xs text-[#55695E]">
+        <span className="font-semibold text-[#263C30]">
           Step {currentStep.step} prediction:
         </span>
         <span className="font-mono-code">
           low={currentStep.low ?? "—"}
         </span>
-        <span className="font-mono-code text-violet-700">
+        <span className="font-mono-code font-semibold text-[#285C45]">
           mid={currentStep.mid ?? "—"}
         </span>
         <span className="font-mono-code">
