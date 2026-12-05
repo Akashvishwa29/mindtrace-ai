@@ -402,7 +402,11 @@ export function MindTraceWorkspace({
         {/* Right Column: Reasoning DNA Summary + Reasoning Replay */}
         <div className="space-y-5 lg:col-span-5">
           {summary && <ReasoningDnaPanel summary={summary} />}
-          <ReasoningReplay history={history} workedSolution={workedSolution} />
+          <ReasoningReplay
+            key={session.sessionId}
+            history={history}
+            workedSolution={workedSolution}
+          />
         </div>
       </main>
     </div>
