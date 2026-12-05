@@ -118,10 +118,10 @@ export function MindTraceWorkspace({
   const latestTurn = history[history.length - 1] ?? null;
 
   return (
-    <div className="min-h-screen bg-[#F4F1E8] text-[#263C30]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F4F1E8] text-[#263C30]">
       {/* Top Editorial Bar */}
       <header className="sticky top-0 z-20 border-b border-[#DAD4C5] bg-[#FFFDF7]/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-5 lg:px-8">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#285C45] bg-[#285C45] text-[#FFFDF7]">
               <Sparkles className="h-4 w-4 text-[#EAC36E]" />
@@ -142,10 +142,10 @@ export function MindTraceWorkspace({
           </div>
 
           {/* Live Application-Enforced Counters */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
             <div
               aria-label="Session counters"
-              className="flex items-center gap-2 rounded-lg border border-[#DAD4C5] bg-[#F4F1E8] px-3 py-1.5 text-xs"
+              className="flex min-h-[36px] items-center gap-2 rounded-lg border border-[#DAD4C5] bg-[#F4F1E8] px-2.5 py-1.5 text-[11px] sm:px-3 sm:text-xs"
             >
               <span className="font-mono-code font-semibold text-[#263C30]">
                 Turns {session.turnsUsed}/{session.maxTurns}
@@ -211,7 +211,7 @@ export function MindTraceWorkspace({
             transition={{ duration: 0.2 }}
             className="overflow-hidden border-b border-[#DAD4C5] bg-[#FFFDF7]"
           >
-            <div className="mx-auto grid max-w-6xl gap-6 px-4 py-5 sm:px-6 md:grid-cols-3">
+            <div className="mx-auto grid w-full max-w-[1440px] gap-5 px-3 py-5 sm:px-5 md:grid-cols-3 lg:gap-6 lg:px-8">
               <div>
                 <h2 className="text-[11px] font-semibold tracking-[0.08em] text-[#285C45] uppercase">
                   Learning Objective
@@ -248,9 +248,9 @@ export function MindTraceWorkspace({
       </AnimatePresence>
 
       {/* Main Two-Column Editorial Workspace */}
-      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
+      <main className="mx-auto grid w-full max-w-[1440px] items-start gap-4 px-3 py-4 sm:gap-5 sm:px-5 sm:py-6 lg:grid-cols-12 lg:gap-6 lg:px-8">
         {/* Left Column: Thinking Canvas + AI Mentor + Reasoning Input */}
-        <div className="space-y-5 lg:col-span-7">
+        <div className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-7">
           <ThinkingCanvas
             predictions={canvasPredictions}
             onChange={setCanvasPredictions}
@@ -406,7 +406,7 @@ export function MindTraceWorkspace({
         </div>
 
         {/* Right Column: Reasoning DNA Summary + Reasoning Replay */}
-        <div className="space-y-5 lg:col-span-5">
+        <div className="min-w-0 space-y-4 sm:space-y-5 lg:sticky lg:top-20 lg:col-span-5">
           {summary && <ReasoningDnaPanel summary={summary} />}
           <ReasoningReplay
             key={session.sessionId}

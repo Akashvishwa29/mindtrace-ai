@@ -159,7 +159,7 @@ export function ThinkingCanvas({
       </div>
 
       {/* Interactive Array Grid */}
-      <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-9">
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-9">
         {array.map((value, idx) => {
           const isLow = currentStep.low === idx;
           const isMid = currentStep.mid === idx;
