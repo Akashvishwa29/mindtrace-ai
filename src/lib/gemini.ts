@@ -118,18 +118,23 @@ async function callGeminiOnce(
     model
   )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
+  const generationConfig: Record<string, unknown> = {
+    temperature: 0.2,
+    maxOutputTokens: 1400,
+    responseMimeType: "application/json",
+    responseSchema: GEMINI_RESPONSE_SCHEMA,
+  };
+  if (model.startsWith("gemini-2.5")) {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     signal: AbortSignal.timeout(12000),
     body: JSON.stringify({
       contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.2,
-        maxOutputTokens: 700,
-        responseMimeType: "application/json",
-        responseSchema: GEMINI_RESPONSE_SCHEMA,
-      },
+      generationConfig,
     }),
   });
 
@@ -328,7 +333,7 @@ export async function evaluateAttemptWithAI(params: {
   }
 
   const prompt = buildPrompt(params);
-  const modelsToTry = [DEFAULT_MODEL, "gemini-2.0-flash"];
+  const modelsToTry = [DEFAULT_MODEL, "gemini-2.5-flash-lite", "gemini-2.0-flash"];
 
   for (const model of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -337,8 +342,15 @@ export async function evaluateAttemptWithAI(params: {
         return { evaluation, aiMode: "gemini" };
       } catch (err) {
         const status = (err as Error & { status?: number })?.status;
-        // Don't retry 404 on same model; move to fallback model
-        if (status === 404) break;
+        console.error(
+          "[MindTrace Gemini]",
+          model,
+          "attempt",
+          attempt + 1,
+          err instanceof Error ? err.message : String(err)
+        );
+        // Don't retry 400/404 on same model; move to fallback model
+        if (status === 404 || status === 400) break;
         // Bounded retry once for 429/503/invalid JSON
         if (attempt === 0) {
           await new Promise((r) => setTimeout(r, 350));
