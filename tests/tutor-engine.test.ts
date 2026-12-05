@@ -71,6 +71,11 @@ describe("MindTrace AI Tutoring Engine & Security", () => {
     expect(t2.session.completed).toBe(true);
     expect(t2.summary?.label).toBe("Developing");
     expect(t2.workedSolution?.finalIndex).toBe(5);
+    expect(t2.summary?.beforeAfter?.beforeQuote).toContain("one by one");
+    expect(t2.summary?.beforeAfter?.afterQuote).toContain("mid = 4");
+    expect(
+      t2.summary?.reasoningDna.some((d) => Boolean(d.learnerQuote))
+    ).toBe(true);
   });
 
   it("3. Partial answer is treated as incorrect for flow and gives targeted hint without leaking answer", async () => {

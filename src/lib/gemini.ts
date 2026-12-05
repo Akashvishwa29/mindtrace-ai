@@ -67,10 +67,10 @@ function buildPrompt(params: {
 
   const langInstruction =
     language === "hi"
-      ? "Write tutorMessage, misconceptions, evidence, summaryExplanation, and nextStep in clear Hindi (Devanagari) while keeping technical terms like low, high, mid, array[mid] in English."
+      ? "Understand learner input in English, Hindi, or Hinglish. Write tutorMessage, misconceptions, evidence, summaryExplanation, and nextStep in natural, clear Hindi (Devanagari) while keeping technical terms like low, high, mid, array[mid] in English."
       : language === "hinglish"
-      ? "Write tutorMessage, misconceptions, evidence, summaryExplanation, and nextStep in natural Hinglish (Roman script) while keeping technical terms like low, high, mid, array[mid] accurate."
-      : "Write tutorMessage, misconceptions, evidence, summaryExplanation, and nextStep in clear, concise English.";
+      ? "Understand learner input in English, Hindi, or Hinglish. Write tutorMessage, misconceptions, evidence, summaryExplanation, and nextStep in natural Hinglish (Roman script) while keeping technical terms like low, high, mid, array[mid] accurate."
+      : "Understand learner input in English, Hindi, or Hinglish. Write tutorMessage, misconceptions, evidence, summaryExplanation, and nextStep in clear, concise English.";
 
   const historyCompact = state.history.map((h) => ({
     turn: h.turnNumber,

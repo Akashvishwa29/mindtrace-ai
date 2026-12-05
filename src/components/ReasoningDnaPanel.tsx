@@ -45,6 +45,39 @@ export function ReasoningDnaPanel({ summary }: ReasoningDnaPanelProps) {
         {summary.explanation}
       </p>
 
+      {/* Before vs After Understanding (Actual Conversation Evidence) */}
+      {summary.beforeAfter && (
+        <div className="mt-4">
+          <h4 className="text-[11px] font-semibold tracking-[0.08em] text-[#55695E] uppercase">
+            Before vs After Understanding
+          </h4>
+          <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
+            <div className="rounded-lg border border-[#DAD4C5] bg-[#F4F1E8]/80 p-3">
+              <span className="font-mono-code text-[10px] font-semibold text-[#55695E] uppercase">
+                {summary.beforeAfter.beforeHeading}
+              </span>
+              <p className="mt-1 line-clamp-3 text-xs italic text-[#263C30]">
+                &ldquo;{summary.beforeAfter.beforeQuote}&rdquo;
+              </p>
+              <p className="mt-1.5 text-[11px] text-[#55695E]">
+                {summary.beforeAfter.beforeNote}
+              </p>
+            </div>
+            <div className="rounded-lg border border-[#B8CCA9] bg-[#E2EADC]/55 p-3">
+              <span className="font-mono-code text-[10px] font-semibold text-[#285C45] uppercase">
+                {summary.beforeAfter.afterHeading}
+              </span>
+              <p className="mt-1 line-clamp-3 text-xs italic text-[#263C30]">
+                &ldquo;{summary.beforeAfter.afterQuote}&rdquo;
+              </p>
+              <p className="mt-1.5 text-[11px] text-[#263C30]">
+                {summary.beforeAfter.afterNote}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Reasoning DNA Evidence Map */}
       <div className="mt-4">
         <h4 className="text-[11px] font-semibold tracking-[0.08em] text-[#55695E] uppercase">
@@ -79,6 +112,11 @@ export function ReasoningDnaPanel({ summary }: ReasoningDnaPanelProps) {
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-[#263C30]">{item.label}</p>
                   <p className="mt-0.5 text-xs leading-relaxed text-[#55695E]">{item.evidence}</p>
+                  {item.learnerQuote && (
+                    <blockquote className="mt-1.5 border-l-2 border-[#285C45] pl-2 text-[11px] italic text-[#263C30]">
+                      &ldquo;{item.learnerQuote}&rdquo;
+                    </blockquote>
+                  )}
                 </div>
               </div>
             );

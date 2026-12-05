@@ -36,6 +36,16 @@ export interface ReasoningDnaItem {
   label: string;
   status: CheckpointStatus;
   evidence: string;
+  learnerQuote?: string;
+}
+
+export interface BeforeAfterComparison {
+  beforeHeading: string;
+  beforeQuote: string;
+  beforeNote: string;
+  afterHeading: string;
+  afterQuote: string;
+  afterNote: string;
 }
 
 export interface CanvasPrediction {
@@ -91,6 +101,7 @@ export interface UnderstandingSummary {
   explanation: string;
   nextStep: string;
   reasoningDna: ReasoningDnaItem[];
+  beforeAfter?: BeforeAfterComparison;
 }
 
 export interface TutorTurnResponse {

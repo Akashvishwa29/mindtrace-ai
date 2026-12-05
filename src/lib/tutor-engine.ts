@@ -11,6 +11,7 @@ import {
   verifySessionState,
 } from "./security";
 import type {
+  BeforeAfterComparison,
   CanvasPrediction,
   CheckpointStatus,
   LanguageCode,
@@ -48,6 +49,62 @@ export function buildPublicSessionResponse(state: SessionState): TutorTurnRespon
   };
 }
 
+function extractSupportingQuote(
+  history: SessionState["history"] | undefined,
+  patterns: RegExp[]
+): string | undefined {
+  if (!history || history.length === 0) return undefined;
+  // Search most recent turns first for an actual sentence/clause from the learner
+  for (let i = history.length - 1; i >= 0; i--) {
+    const raw = history[i]?.learnerInput?.trim();
+    if (!raw || raw.startsWith("[")) continue;
+    const segments = raw.split(/[.!?\n;]+/).map((s) => s.trim()).filter(Boolean);
+    for (const seg of segments) {
+      if (patterns.some((p) => p.test(seg))) {
+        return seg.length > 140 ? `${seg.slice(0, 137)}...` : seg;
+      }
+    }
+  }
+  return undefined;
+}
+
+function buildBeforeAfterComparison(
+  history: SessionState["history"],
+  label: UnderstandingLabel
+): BeforeAfterComparison | undefined {
+  if (history.length === 0) return undefined;
+  const first = history[0];
+  const last = history[history.length - 1];
+
+  const firstQuote = first.learnerInput?.trim()
+    ? first.learnerInput.trim().slice(0, 180)
+    : "[Empty submission]";
+  const lastQuote = last.learnerInput?.trim()
+    ? last.learnerInput.trim().slice(0, 180)
+    : "[Empty submission]";
+
+  const firstNote =
+    first.misconceptions[0] ||
+    first.evidence[0] ||
+    `Turn 1 assessment: ${first.assessment}`;
+
+  const lastNote =
+    label === "Demonstrated Understanding"
+      ? last.evidence[0] || "Complete trace demonstrated without hints."
+      : label === "Developing"
+      ? last.evidence[0] || "Reached complete trace after Socratic guidance."
+      : "Worked solution revealed to bridge remaining gaps.";
+
+  return {
+    beforeHeading: `Turn 1 · ${first.assessment.replace("_", " ")}`,
+    beforeQuote: firstQuote,
+    beforeNote: firstNote,
+    afterHeading: `Turn ${last.turnNumber} · ${label}`,
+    afterQuote: lastQuote,
+    afterNote: lastNote,
+  };
+}
+
 function buildReasoningDna(
   checkpoints?: Record<ReasoningDnaItem["id"], CheckpointStatus>,
   history?: SessionState["history"]
@@ -55,39 +112,52 @@ function buildReasoningDna(
   const defaultStatus: CheckpointStatus = "missing";
   const allMisconceptions = (history || []).flatMap((h) => h.misconceptions);
 
-  const defs: Array<{ id: ReasoningDnaItem["id"]; label: string; defaultEv: string }> = [
+  const defs: Array<{
+    id: ReasoningDnaItem["id"];
+    label: string;
+    defaultEv: string;
+    quotePatterns: RegExp[];
+  }> = [
     {
       id: "init_bounds",
       label: "Initial Boundaries (low = 0, high = 8)",
       defaultEv: "Initial search range low = 0 and high = 8.",
+      quotePatterns: [/\blow\s*=?\s*0\b/i, /\bhigh\s*=?\s*8\b/i, /\b0\s*(to|and|,)\s*8\b/i],
     },
     {
       id: "mid_formula_seq",
       label: "Midpoint Formula & Trace (4 → 6 → 5)",
       defaultEv: "Midpoint calculation floor((low + high) / 2) across iterations.",
+      quotePatterns: [/\bmid\s*=?\s*(4|6|5)\b/i, /\bfloor\b/i, /\b23\b/, /\b38\b/],
     },
     {
       id: "bound_updates",
       label: "Boundary Updates (low = 5, high = 5)",
       defaultEv: "Updating low = mid + 1 or high = mid - 1 after comparison.",
+      quotePatterns: [/\blow\s*=?\s*5\b/i, /\bhigh\s*=?\s*5\b/i, /\bmid\s*[+-]\s*1\b/i],
     },
     {
       id: "halving_logic",
       label: "Half-Range Elimination",
       defaultEv: "Discarding half the sorted array per step instead of linear scan.",
+      quotePatterns: [/\b(half|right|left|greater|smaller|bigger|sorted)\b/i],
     },
     {
       id: "final_result",
       label: "Target Index (5) & Inspected Count (3)",
       defaultEv: "Identifying final index 5 and 3 inspected middle elements.",
+      quotePatterns: [/\bindex\s*(is|=|:)?\s*5\b/i, /\b(3|three)\s*(middle\s*)?(elements?|inspected|steps?)\b/i],
     },
   ];
 
   return defs.map((d) => {
     const status = checkpoints?.[d.id] ?? defaultStatus;
     let evidence = d.defaultEv;
+    let learnerQuote: string | undefined;
+
     if (status === "demonstrated") {
       evidence = `Observed in your reasoning: ${d.defaultEv}`;
+      learnerQuote = extractSupportingQuote(history, d.quotePatterns);
     } else if (status === "incorrect") {
       evidence =
         allMisconceptions[0] ||
@@ -100,6 +170,7 @@ function buildReasoningDna(
       label: d.label,
       status,
       evidence,
+      learnerQuote,
     };
   });
 }
@@ -251,6 +322,7 @@ export async function processTutorTurn(params: {
             "The run ended on Turn 3 without a complete Binary Search explanation, so the worked solution was revealed.",
           nextStep: localizedNextStepForGettingStarted(language, []),
           reasoningDna: buildReasoningDna(undefined, state.history),
+          beforeAfter: buildBeforeAfterComparison(state.history, "Getting Started"),
         },
         workedSolution: SERVER_WORKED_SOLUTION,
       });
@@ -345,6 +417,7 @@ export async function processTutorTurn(params: {
             "Turn 3 ended with an empty submission, so the worked solution was revealed.",
           nextStep: localizedNextStepForGettingStarted(language, []),
           reasoningDna: buildReasoningDna(undefined, state.history),
+          beforeAfter: buildBeforeAfterComparison(state.history, "Getting Started"),
         },
         workedSolution: SERVER_WORKED_SOLUTION,
       });
@@ -423,6 +496,7 @@ export async function processTutorTurn(params: {
           evaluation.nextStep ||
           "Try tracing the same array [3, 8, 12, 17, 23, 31, 38, 42, 56] for an absent target such as 20 to practice the low > high termination case.",
         reasoningDna: buildReasoningDna(evaluation.checkpoints, state.history),
+        beforeAfter: buildBeforeAfterComparison(state.history, label),
       },
       workedSolution: SERVER_WORKED_SOLUTION,
     });
@@ -456,6 +530,7 @@ export async function processTutorTurn(params: {
             "Three turns were completed without a valid Binary Search trace, so the worked solution was revealed.",
           nextStep: localizedNextStepForGettingStarted(language, evaluation.misconceptions),
           reasoningDna: buildReasoningDna(evaluation.checkpoints, state.history),
+          beforeAfter: buildBeforeAfterComparison(state.history, "Getting Started"),
         },
         workedSolution: SERVER_WORKED_SOLUTION,
       });
@@ -515,6 +590,7 @@ export async function processTutorTurn(params: {
           evaluation.nextStep ||
           localizedNextStepForGettingStarted(language, evaluation.misconceptions),
         reasoningDna: buildReasoningDna(evaluation.checkpoints, state.history),
+        beforeAfter: buildBeforeAfterComparison(state.history, "Getting Started"),
       },
       workedSolution: SERVER_WORKED_SOLUTION,
     });
