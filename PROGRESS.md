@@ -18,3 +18,4 @@
 - [x] Public GitHub repository created & pushed (`main`)
 - [x] Live Vercel production deployment (`readyState: READY`, no login)
 - [x] Live Gemini API verified in production (`geminiConfigured: true`, `aiMode: "gemini"`)
+- [x] All 6 official judging scenarios + 4th-turn blocking + reset verified live on `https://mindtrace-ai-gray.vercel.app`
