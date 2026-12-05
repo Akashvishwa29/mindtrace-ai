@@ -10,11 +10,11 @@
 - [x] Scaffold Next.js + TypeScript + Tailwind + Framer Motion + Zod + Vitest
 - [x] Implement Concept Card & server-only reference answer
 - [x] Implement application-enforced tutoring state machine & security guards
-- [x] Integrate Gemini free-tier structured JSON tutoring & misconception engine
+- [x] Integrate Gemini free-tier structured JSON tutoring & misconception engine (`gemini-3.5-flash-lite` / `gemini-3.8-flash`)
 - [x] Build Thinking Canvas, Reasoning DNA, and animated Reasoning Replay UI
 - [x] Write & pass Vitest suite (12/12 tests passing)
 - [x] Production build (`npm run build`) & ESLint (`npm run lint`) passing
 - [x] Documentation (`README.md`, `DESCRIPTION.md`, `DEMO_SCRIPT.md`)
 - [x] Public GitHub repository created & pushed (`main`)
 - [x] Live Vercel production deployment (`readyState: READY`, no login)
-- [ ] Live Gemini API key configuration (add `GEMINI_API_KEY` to `.env.local` locally and Vercel Project Environment Variables for live Gemini responses; currently runs in clearly labelled rule-based fallback when key is unset)
+- [x] Live Gemini API verified in production (`geminiConfigured: true`, `aiMode: "gemini"`)
