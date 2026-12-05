@@ -365,7 +365,7 @@ export function MindTraceWorkspace({
               placeholder={
                 session.completed
                   ? "Run complete. Click 'Start New Run' above to practice again."
-                  : "Example: low = 0, high = 8. Iteration 1: mid = 4 (array[4] = 23)..."
+                  : "Describe your Binary Search steps: initial boundaries, midpoints, boundary updates, final index, and elements inspected..."
               }
               className="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] p-3 text-sm text-[#141821] placeholder:text-[#9CA3AF] focus:border-violet-600 focus:bg-white focus:outline-none disabled:opacity-60"
             />

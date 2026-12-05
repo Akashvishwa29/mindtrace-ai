@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Lock, Play, History } from "lucide-react";
-import { useState } from "react";
+import { ChevronLeft, ChevronRight, Lock, Pause, Play, History } from "lucide-react";
+import { useEffect, useState } from "react";
 import { PUBLIC_CONCEPT_CARD } from "@/lib/concept-card";
 import type { TurnRecord, WorkedSolution } from "@/lib/types";
 
@@ -16,7 +16,22 @@ export function ReasoningReplay({
   workedSolution,
 }: ReasoningReplayProps) {
   const [stepIndex, setStepIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
   const array = PUBLIC_CONCEPT_CARD.practiceProblem.array;
+
+  useEffect(() => {
+    if (!isPlaying || !workedSolution) return;
+    const timer = setInterval(() => {
+      setStepIndex((prev) => {
+        if (prev >= workedSolution.steps.length - 1) {
+          setIsPlaying(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 1500);
+    return () => clearInterval(timer);
+  }, [isPlaying, workedSolution]);
 
   const activeSolutionStep =
     workedSolution?.steps[Math.min(stepIndex, (workedSolution?.steps.length ?? 1) - 1)] ??
@@ -96,7 +111,24 @@ export function ReasoningReplay({
               <div className="flex items-center gap-1">
                 <button
                   type="button"
-                  onClick={() => setStepIndex((s) => Math.max(0, s - 1))}
+                  onClick={() => {
+                    if (!isPlaying && stepIndex >= workedSolution.steps.length - 1) {
+                      setStepIndex(0);
+                    }
+                    setIsPlaying((p) => !p);
+                  }}
+                  aria-label={isPlaying ? "Pause animation" : "Play animation"}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#E5E2DA] px-2 py-1 text-[11px] font-medium text-[#141821] hover:bg-[#F8F7F4]"
+                >
+                  {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                  {isPlaying ? "Pause" : "Animate"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPlaying(false);
+                    setStepIndex((s) => Math.max(0, s - 1));
+                  }}
                   disabled={stepIndex === 0}
                   aria-label="Previous solution step"
                   className="rounded-lg border border-[#E5E2DA] p-1 text-[#525866] hover:bg-[#F8F7F4] disabled:opacity-40"
@@ -105,11 +137,12 @@ export function ReasoningReplay({
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    setIsPlaying(false);
                     setStepIndex((s) =>
                       Math.min(workedSolution.steps.length - 1, s + 1)
-                    )
-                  }
+                    );
+                  }}
                   disabled={stepIndex >= workedSolution.steps.length - 1}
                   aria-label="Next solution step"
                   className="rounded-lg border border-[#E5E2DA] p-1 text-[#525866] hover:bg-[#F8F7F4] disabled:opacity-40"
