@@ -7,7 +7,7 @@ import {
   type SessionState,
 } from "./types";
 
-const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 const GEMINI_RESPONSE_SCHEMA = {
   type: "OBJECT",
@@ -333,7 +333,11 @@ export async function evaluateAttemptWithAI(params: {
   }
 
   const prompt = buildPrompt(params);
-  const modelsToTry = [DEFAULT_MODEL, "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+  const modelsToTry = [
+    DEFAULT_MODEL,
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+  ];
 
   for (const model of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {

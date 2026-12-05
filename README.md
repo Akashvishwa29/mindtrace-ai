@@ -16,7 +16,7 @@ MindTrace AI is an interactive AI learning companion that guides learners to dis
 ## Tech Stack
 
 - **Framework:** Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Framer Motion
-- **AI:** Google Gemini Free-Tier API (`gemini-2.5-flash` with `gemini-2.0-flash` fallback) via server-side `fetch` + Zod validation
+- **AI:** Google Gemini Free-Tier API (`gemini-3.5-flash-lite` with `gemini-3.8-flash` fallback) via server-side `fetch` + Zod validation
 - **Testing:** Vitest
 
 ## Setup Instructions
